@@ -35,7 +35,11 @@
         el.textContent = '卡池已结束';
         el.classList.add('cd-over');
       } else {
-        el.textContent = '距离卡池结束还有 ' + human(end - now);
+        var kind = el.getAttribute('data-kind') || 'banner';
+        var label = kind === 'code'
+          ? '距离兑换码过期还有 '
+          : (kind === 'event' ? '距离活动结束还有 ' : '距离卡池结束还有 ');
+        el.textContent = label + human(end - now);
         el.classList.add('cd-on');
       }
     }
