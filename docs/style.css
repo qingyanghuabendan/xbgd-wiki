@@ -509,3 +509,16 @@ tr.search-hit{outline:1px solid var(--accent);}
 .ev-code-more{display:block;text-align:center;font-size:12px;color:#b8860b;
   text-decoration:none;margin-top:2px;}
 .ev-code-more:hover{text-decoration:underline;}
+
+
+/* 公告卡：整条可点击 */
+a.ann-link{display:flex;gap:8px;padding:8px 10px;margin:0 0 6px;border-radius:8px;
+  text-decoration:none;color:inherit;border:1px solid transparent;transition:.15s;}
+a.ann-link:hover{background:#fdf8ea;border-color:#e8dcc0;}
+a.ann-link .ann-item{padding:0;margin:0;}
+a.ann-link .ann-title{color:#4a4133;}
+a.ann-link:hover .ann-title{color:#b8860b;text-decoration:underline;}
+.ann-date{display:block;font-size:11px;color:#aaa093;margin-top:3px;}
+.ann-more{display:block;text-align:center;font-size:12px;color:#b8860b;
+  text-decoration:none;padding:6px 0 2px;border-top:1px dashed #e8dcc0;margin-top:6px;}
+.ann-more:hover{text-decoration:underline;}
