@@ -22,13 +22,14 @@
     var now = Date.now();
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      if (el.classList.contains('cd-open')) continue;
       var end = Date.parse(el.getAttribute('data-end') || '');
       if (isNaN(end)) continue;
       var start = Date.parse(el.getAttribute('data-start') || '');
 
       el.classList.remove('cd-wait', 'cd-over', 'cd-on');
       if (!isNaN(start) && now < start) {
-        el.textContent = '距开启还有 ' + human(start - now);
+        el.textContent = '距离活动开启还有 ' + human(start - now);
         el.classList.add('cd-wait');
       } else if (now >= end) {
         el.textContent = '卡池已结束';

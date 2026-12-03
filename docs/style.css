@@ -472,3 +472,20 @@ tr.search-hit{outline:1px solid var(--accent);}
 /* 正文强调：名词金色加粗、数字橙色 */
 .up-hl{color:#b8860b;font-weight:700;}
 .up-num{color:#d2691e;font-style:normal;font-weight:700;}
+
+
+/* 福利 / 活动 面板 */
+.ev-time{font-size:11px;color:#9a9184;line-height:1.5;margin:4px 0 0;}
+.ev-code-card{display:block;text-align:center;font-family:ui-monospace,Consolas,monospace;
+  font-size:18px;font-weight:700;letter-spacing:.12em;color:#b8860b;
+  border:1px dashed #d8b45a;border-radius:10px;background:#fffaf0;padding:10px;
+  margin:2px 0 4px;text-decoration:none;transition:.15s;}
+.ev-code-card:hover{background:#fff3d9;border-color:#c9a227;}
+/* 详情页兑换码 */
+.ev-code-box{display:flex;align-items:center;gap:12px;border:1px solid #e3d9c6;
+  border-radius:10px;background:#fffdf6;padding:12px 16px;margin:0 0 14px;}
+.ev-code-label{font-size:13px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#c79a5b,#ab7d3d);padding:3px 12px;border-radius:12px;}
+.ev-code{font-family:ui-monospace,Consolas,monospace;font-size:22px;font-weight:700;
+  letter-spacing:.14em;color:#8a5f2f;}
+.up-cd.cd-open{color:#7a9a6a;background:#f4faf2;border-color:#cfe3c6;}
