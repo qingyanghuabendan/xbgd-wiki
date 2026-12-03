@@ -422,3 +422,36 @@ tr.search-hit{outline:1px solid var(--accent);}
 .pager-btn.active{background:#c9a227;border-color:#c9a227;color:#fff;font-weight:700;}
 .pager-btn:disabled{opacity:.45;cursor:default;}
 .pager-dots{color:#b3a68a;}
+
+
+/* ===== 本期 UP ===== */
+.up-group{margin:0 0 14px;}
+.up-group-head{font-size:14px;font-weight:700;color:#6b5b3e;padding-left:8px;border-left:3px solid #c9a227;margin:4px 0 2px;}
+.up-group-desc{font-size:12px;color:#9a9184;line-height:1.5;margin:0 0 8px 11px;}
+.up-card{display:block;border:1px solid #e3d9c6;border-radius:10px;background:#fffdf6;
+  padding:8px;margin:0 0 8px;text-decoration:none;color:inherit;transition:.15s;}
+.up-card:hover{border-color:#c9a227;background:#fdf8ea;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.up-card-img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:6px;}
+.up-card-name{font-size:13px;font-weight:700;color:#4a4133;line-height:1.35;}
+.up-cd{font-size:12px;color:#c0392b;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.up-cd-sm{font-size:11px;margin-top:4px;}
+.up-cd.cd-wait{color:#8a6d1f;}
+.up-cd.cd-over{color:#999;}
+.up-cd.cd-on{color:#c0392b;}
+
+/* 卡池详情页 */
+.up-hero{margin:6px 0 14px;}
+.up-hero img{display:block;width:100%;max-width:880px;height:auto;border-radius:12px;
+  border:1px solid #e3d9c6;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+.up-meta{border:1px solid #e3d9c6;border-radius:10px;background:#fffdf6;
+  padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.9;}
+.up-meta .up-row{color:#4a4133;}
+.up-meta .up-row b{color:#8a6d1f;margin-right:4px;}
+.up-meta .up-cd{font-size:15px;margin:6px 0 8px;padding:6px 10px;border-radius:8px;
+  background:#fff6f4;border:1px dashed #f0c4bb;}
+.up-lead{font-size:14px;line-height:1.9;color:#555;background:#faf7ef;
+  border-left:3px solid #c9a227;border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 16px;}
+.up-rule{font-size:14px;line-height:1.9;color:#3f3a33;margin:0 0 8px;padding-left:26px;position:relative;}
+.up-rule .up-no{position:absolute;left:0;top:0;color:#c9a227;font-weight:700;}
+.up-tip{font-size:13px;line-height:1.8;color:#8a8175;margin:0 0 8px 26px;}
+.up-note{font-size:12px;color:#aaa093;margin:10px 0 0;}

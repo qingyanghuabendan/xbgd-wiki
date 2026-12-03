@@ -115,6 +115,15 @@ $node = 'C:\Users\27445\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\
 `tests/run_all.js` 按上述顺序跑完，任一步失败即非零退出。
 （测试依赖只装在本地：`cd site/tests && pnpm install --shamefully-hoist`。）
 
+## 本地预览
+
+```powershell
+& $py -m http.server 19388 --bind 127.0.0.1 --directory docs
+# 打开 http://127.0.0.1:19388/
+```
+
+必须走 HTTP 而不是直接双击 `index.html`：搜索框用 `fetch('search-index.json')`
+读取页面清单，`file://` 下会被浏览器的同源策略拦住（表内检索仍可用，只是搜不到别的页面）。
 
 ## 部署到 GitHub Pages
 
