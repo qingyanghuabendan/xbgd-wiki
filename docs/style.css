@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796329941');
+  background-image:url('assets/bg.jpg?v=1796330168');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -318,9 +318,13 @@ tr.search-hit{outline:1px solid var(--accent);}
 
 /* ---------- 页脚 ---------- */
 .site-foot{
-  border-top:1px solid var(--line);margin-top:40px;padding-top:14px;
-  font-size:12px;color:var(--ink-soft);line-height:1.9;
+  margin:22px 18px 40px;padding:14px 18px;text-align:center;
+  font-size:12px;line-height:1.8;color:rgba(255,255,255,.74);
+  background:rgba(10,18,38,.55);
+  border:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12);
+  border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
+@media print{.site-foot{color:#666;background:none;border:0;}}
 .site-foot a{color:var(--link);}
 
 /* ---------- 返回顶部 ---------- */
