@@ -18,6 +18,11 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
+  background-image:url('assets/bg.jpg');
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
   color:var(--ink);
   font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:15px;
@@ -522,3 +527,14 @@ a.ann-link:hover .ann-title{color:#b8860b;text-decoration:underline;}
 .ann-more{display:block;text-align:center;font-size:12px;color:#b8860b;
   text-decoration:none;padding:6px 0 2px;border-top:1px dashed #e8dcc0;margin-top:6px;}
 .ann-more:hover{text-decoration:underline;}
+
+
+/* ===== 整站背景：夜空图 + 半透明蒙版保证可读 ===== */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,14,32,.62) 0%,rgba(8,14,32,.42) 38%,rgba(8,14,32,.58) 100%);
+}
+@media print{
+  body{background-image:none;}
+  body::before{display:none;}
+}
