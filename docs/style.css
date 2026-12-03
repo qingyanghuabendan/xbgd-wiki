@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg');
+  background-image:url('assets/bg.jpg?v=1796329631');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -537,4 +537,23 @@ body::before{
 @media print{
   body{background-image:none;}
   body::before{display:none;}
+}
+
+
+/* ===== 内容页纸张底板：让正文压在背景上仍然可读 ===== */
+main:not(.home-main){
+  background: rgba(252, 250, 245, .95);
+  border: 1px solid rgba(232, 224, 207, .9);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+  margin: 16px 16px 48px 0;
+  padding: 24px 28px 64px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media (max-width: 900px){
+  main:not(.home-main){margin: 10px 8px 32px 8px; padding: 16px 14px 48px; border-radius: 12px;}
+}
+@media print{
+  main:not(.home-main){background:#fff;border:0;box-shadow:none;margin:0;}
 }
