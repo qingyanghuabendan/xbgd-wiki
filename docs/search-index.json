@@ -260,23 +260,28 @@
   "desc": ""
  },
  {
-  "title": "公测前瞻特别兑换码",
+  "title": "树下七日七盏茶",
   "file": "p53.html",
   "desc": ""
  },
  {
-  "title": "树下七日七盏茶",
+  "title": "种星成长礼",
   "file": "p54.html",
   "desc": ""
  },
  {
-  "title": "种星成长礼",
+  "title": "冬天送温暖",
   "file": "p55.html",
   "desc": ""
  },
  {
-  "title": "冬天送温暖",
+  "title": "兑换码",
   "file": "p56.html",
+  "desc": "公测全部兑换码一览，支持一键复制。"
+ },
+ {
+  "title": "公测前瞻特别兑换码",
+  "file": "p71.html",
   "desc": ""
  }
 ]
