@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796404783');
+  background-image:url('assets/bg.jpg?v=1796404987');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -579,4 +579,78 @@ main:not(.home-main) .site-foot div + div{margin-top:4px;color:#6f685d;}
 
 @media print{
   main:not(.home-main) .site-foot,.layout + .site-foot{color:#555;background:none;border:0;}
+}
+
+/* ===== 顶部横向导航（替换左侧栏） ===== */
+.topnav{
+  display:flex;align-items:stretch;gap:2px;
+  background:rgba(26,30,38,.94);color:#e9e9e9;
+  height:46px;padding:0 12px;
+  position:sticky;top:56px;z-index:55;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+  overflow:visible;
+}
+.topnav a{text-decoration:none;color:inherit;}
+.topnav .tn-home{
+  display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;
+  border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;
+}
+.topnav .tn-home:hover,.topnav .tn-home.here{background:rgba(255,255,255,.1);}
+.topnav .tn-group{position:relative;display:flex;}
+.topnav .tn-btn{
+  display:flex;align-items:center;gap:4px;padding:0 16px;
+  background:none;border:0;color:#e9e9e9;font:inherit;font-size:14px;
+  cursor:pointer;white-space:nowrap;font-weight:600;
+}
+.topnav .tn-btn:hover,.topnav .tn-group.on .tn-btn{background:rgba(255,255,255,.11);}
+.topnav .tn-caret{font-size:10px;opacity:.75;}
+.topnav .tn-drop{
+  display:none;position:absolute;top:100%;left:0;min-width:230px;
+  background:#20242c;border:1px solid rgba(255,255,255,.1);
+  border-radius:0 0 10px 10px;padding:6px 0;z-index:70;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.topnav .tn-group:hover .tn-drop,
+.topnav .tn-group:focus-within .tn-drop{display:block;}
+.topnav .tn-drop a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:8px 16px;font-size:13.5px;color:#e6e6e6;white-space:nowrap;
+}
+.topnav .tn-drop a:hover,.topnav .tn-drop a.here{background:rgba(255,255,255,.12);}
+.topnav .tn-drop .sub{color:#9aa3ad;font-size:12px;}
+
+/* 宽屏：隐藏左侧栏，正文居中 */
+@media (min-width:981px){
+  .sidebar{display:none !important;}
+  .layout{display:block;}
+  .menu-btn{display:none !important;}
+  main,main.home-main{max-width:1240px;margin:0 auto;}
+}
+/* 窄屏：收起顶部导航，沿用抽屉菜单 */
+@media (max-width:980px){
+  .topnav{display:none;}
+}
+
+/* 顶部导航布局下：内容页纸张左右居中，不再偏右 */
+@media (min-width:981px){
+  main:not(.home-main){margin:16px auto 48px;}
+}
+
+/* ===== 首页兑换码胶囊（紧凑） ===== */
+.ev-chip-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  gap:6px;margin:2px 0 8px;
+}
+.ev-chip{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 8px;border:1px solid #e3d9c6;border-radius:8px;
+  background:#fffdf6;
+}
+.ev-chip .ev-code{
+  font-size:12.5px;letter-spacing:.02em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.ev-chip .ev-copy{
+  padding:2px 8px;font-size:12px;border-radius:6px;flex:none;
 }
