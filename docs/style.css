@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796404987');
+  background-image:url('assets/bg.jpg?v=1796405844');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -581,76 +581,63 @@ main:not(.home-main) .site-foot div + div{margin-top:4px;color:#6f685d;}
   main:not(.home-main) .site-foot,.layout + .site-foot{color:#555;background:none;border:0;}
 }
 
-/* ===== 顶部横向导航（替换左侧栏） ===== */
+/* ========== 顶部横向导航 v2 ========== */
 .topnav{
-  display:flex;align-items:stretch;gap:2px;
-  background:rgba(26,30,38,.94);color:#e9e9e9;
-  height:46px;padding:0 12px;
+  display:flex;align-items:stretch;flex-wrap:nowrap;
+  background:#2b2f36;
+  height:44px;padding:0 10px;
   position:sticky;top:56px;z-index:55;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  box-shadow:0 6px 18px rgba(0,0,0,.18);
-  overflow:visible;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+  overflow-x:auto;overflow-y:visible;
+  scrollbar-width:none;
 }
-.topnav a{text-decoration:none;color:inherit;}
+.topnav::-webkit-scrollbar{display:none;}
+.topnav a{text-decoration:none;}
+
 .topnav .tn-home{
-  display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;
-  border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;
+  display:flex;align-items:center;padding:0 16px;white-space:nowrap;
+  color:#d8dde5;font-size:14px;font-weight:600;
+  border-right:1px solid rgba(255,255,255,.08);
 }
-.topnav .tn-home:hover,.topnav .tn-home.here{background:rgba(255,255,255,.1);}
+.topnav .tn-home:hover{background:#3a3f48;color:#fff;}
+.topnav .tn-home.here{background:#3f4550;color:#fff;}
+
 .topnav .tn-group{position:relative;display:flex;}
 .topnav .tn-btn{
-  display:flex;align-items:center;gap:4px;padding:0 16px;
-  background:none;border:0;color:#e9e9e9;font:inherit;font-size:14px;
-  cursor:pointer;white-space:nowrap;font-weight:600;
+  display:flex;align-items:center;gap:5px;padding:0 16px;
+  background:none;border:0;cursor:pointer;white-space:nowrap;
+  color:#d8dde5;font:inherit;font-size:14px;font-weight:600;
+  border-right:1px solid rgba(255,255,255,.06);
 }
-.topnav .tn-btn:hover,.topnav .tn-group.on .tn-btn{background:rgba(255,255,255,.11);}
-.topnav .tn-caret{font-size:10px;opacity:.75;}
+.topnav .tn-btn:hover,.topnav .tn-group.on .tn-btn{background:#3a3f48;color:#fff;}
+.topnav .tn-caret{font-size:9px;opacity:.8;transform:translateY(1px);}
+
 .topnav .tn-drop{
-  display:none;position:absolute;top:100%;left:0;min-width:230px;
-  background:#20242c;border:1px solid rgba(255,255,255,.1);
-  border-radius:0 0 10px 10px;padding:6px 0;z-index:70;
-  box-shadow:0 14px 30px rgba(0,0,0,.45);
+  display:none;position:absolute;top:100%;left:0;min-width:212px;
+  background:#fff;border:1px solid #e3dccd;border-top:0;
+  border-radius:0 0 10px 10px;padding:6px 0;
+  box-shadow:0 12px 26px rgba(0,0,0,.28);
+  z-index:80;
 }
 .topnav .tn-group:hover .tn-drop,
 .topnav .tn-group:focus-within .tn-drop{display:block;}
+
 .topnav .tn-drop a{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  padding:8px 16px;font-size:13.5px;color:#e6e6e6;white-space:nowrap;
+  display:block;padding:7px 16px;
+  color:#3b3630;font-size:13.5px;line-height:1.5;white-space:nowrap;
 }
-.topnav .tn-drop a:hover,.topnav .tn-drop a.here{background:rgba(255,255,255,.12);}
-.topnav .tn-drop .sub{color:#9aa3ad;font-size:12px;}
+.topnav .tn-drop a:hover{background:#f6f1e2;color:#8a6a12;}
+.topnav .tn-drop a.here{background:#fbf6e6;color:#8a6a12;font-weight:600;}
+.topnav .tn-drop .sub{float:right;margin-left:18px;color:#9b9487;font-size:12px;}
 
-/* 宽屏：隐藏左侧栏，正文居中 */
-@media (min-width:981px){
-  .sidebar{display:none !important;}
-  .layout{display:block;}
-  .menu-btn{display:none !important;}
-  main,main.home-main{max-width:1240px;margin:0 auto;}
-}
-/* 窄屏：收起顶部导航，沿用抽屉菜单 */
-@media (max-width:980px){
-  .topnav{display:none;}
-}
+/* 去掉旧侧栏后：正文全宽居中 */
+.layout{display:block;}
+main,main.home-main{max-width:1240px;margin:0 auto;}
+main:not(.home-main){margin:16px auto 48px;}
+.menu-btn,.overlay{display:none !important;}
 
-/* 顶部导航布局下：内容页纸张左右居中，不再偏右 */
-@media (min-width:981px){
-  main:not(.home-main){margin:16px auto 48px;}
-}
-
-/* ===== 首页兑换码胶囊（紧凑） ===== */
-.ev-chip-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
-  gap:6px;margin:2px 0 8px;
-}
-.ev-chip{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:5px 8px;border:1px solid #e3d9c6;border-radius:8px;
-  background:#fffdf6;
-}
-.ev-chip .ev-code{
-  font-size:12.5px;letter-spacing:.02em;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.ev-chip .ev-copy{
-  padding:2px 8px;font-size:12px;border-radius:6px;flex:none;
+@media (max-width:720px){
+  .topnav{height:auto;flex-wrap:wrap;}
+  .topnav .tn-btn,.topnav .tn-home{padding:10px 12px;}
+  .topnav .tn-drop{position:static;width:100%;border-radius:0;border:0;}
 }
