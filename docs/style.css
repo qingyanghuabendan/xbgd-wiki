@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796402103');
+  background-image:url('assets/bg.jpg?v=1796402177');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -359,22 +359,10 @@ tr.search-hit{outline:1px solid var(--accent);}
 }
 .page-toc a{color:var(--ink);text-decoration:none;}
 .page-toc a:hover{color:var(--accent);text-decoration:underline;}
-@media (min-width:1680px){
+@media (min-width:1460px){
+  /* 宽屏：目录留在正文纸张内吸顶，不再 fixed 到视口外（避免错位/被裁切） */
   .page-toc{
-    position:fixed;top:72px;
-    left:calc(var(--side-w) + 1240px + 14px);
-    width:196px;max-height:calc(100vh - 96px);overflow-y:auto;
-    margin:0;z-index:20;
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
-  }
-}
-@media (min-width:1460px) and (max-width:1679px){
-  /* 中等宽度：贴到视口右缘，仍在正文之外 */
-  .page-toc{
-    position:fixed;top:72px;right:16px;
-    width:184px;max-height:calc(100vh - 96px);overflow-y:auto;
-    margin:0;z-index:20;
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
+    width:196px;max-height:calc(100vh - 130px);overflow-y:auto;
   }
 }
 
