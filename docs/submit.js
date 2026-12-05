@@ -4,8 +4,8 @@
  * 两个值都是「公开的 anon key」，可以安全地写在前端；真正的权限由数据库 RLS 控制。
  * 留空时表单自动隐藏，只显示 GitHub Issue 投稿入口。
  */
-const SUPABASE_URL = '';                       // 例如 https://xxxx.supabase.co
-const SUPABASE_KEY = '';                       // anon public key
+const SUPABASE_URL = 'https://jpyezlcdzsnfccjjwrup.supabase.co';                       // 例如 https://xxxx.supabase.co
+const SUPABASE_KEY = 'sb_publishable_Y3AAnwxgn5BDH0tGGviB0Q_iYF0v_cJ';                       // anon public key
 const TABLE = 'submissions';
 const BUCKET = 'submissions';
 const MAX_MB = 5;                              // 单张图上限
@@ -65,7 +65,6 @@ const MAX_MB = 5;                              // 单张图上限
     const kind = form.querySelector('[name=kind]').value;
     const page = form.querySelector('[name=page]').value.trim();
     const body = form.querySelector('[name=body]').value.trim();
-    const contact = form.querySelector('[name=contact]').value.trim();
 
     if (body.length < 5) { say('内容太短啦，至少写 5 个字', 'err'); return; }
 
@@ -93,7 +92,7 @@ const MAX_MB = 5;                              // 单张图上限
           'Content-Type': 'application/json',
           Prefer: 'return=minimal',
         },
-        body: JSON.stringify({ kind, page, body, contact, files: paths }),
+        body: JSON.stringify({ kind, page, body, files: paths }),
       });
       if (!res.ok) throw new Error((await res.text()).slice(0, 160));
       form.reset();
