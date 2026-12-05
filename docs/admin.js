@@ -12,12 +12,12 @@
  *          for update to authenticated using (true);
  *   3) Authentication → Providers → Email 保持开启（关掉 "Confirm email" 更省事）
  */
-const SUPABASE_URL = 'https://jpyezlcdzsnfccjjwrup.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Y3AAnwxgn5BDH0tGGviB0Q_iYF0v_cJ';
-const TABLE = 'submissions';
-const BUCKET = 'submissions';
 
 (function () {
+  const SUPABASE_URL = 'https://jpyezlcdzsnfccjjwrup.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Y3AAnwxgn5BDH0tGGviB0Q_iYF0v_cJ';
+  const TABLE = 'submissions';
+  const BUCKET = 'submissions';
   const root = document.getElementById('admin-app');
   if (!root) return;
 
