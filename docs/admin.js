@@ -28,32 +28,12 @@ const BUCKET = 'submissions';
   const passEl = document.getElementById('admin-password');
 
   let token = sessionStorage.getItem('xbgd_admin_token') || '';
-  let demo = false;
 
   function say(msg, kind) {
     statusEl.textContent = msg || '';
     statusEl.className = 'submit-status ' + (kind || '');
   }
 
-  const DEMO = [
-    {
-      id: 1, created_at: new Date().toISOString(), kind: '纠错', page: '生物图鉴 · 断沟龙虾',
-      body: '体长应该是 31.00 - 62.00cm，页面上写的是 7.00 - 9.20，麻烦改一下。',
-      status: 'pending', files: [],
-    },
-    {
-      id: 2, created_at: new Date(Date.now() - 86400000).toISOString(), kind: '新增',
-      page: '菜肴图鉴 · 花果罐罐奶',
-      body: '这是新菜，简单难度，食材奶（蓝）+ 水果类/鲜花（白），榨汁机，体力 35。',
-      status: 'pending', files: ['2026-12-06/demo.png'],
-    },
-    {
-      id: 3, created_at: new Date(Date.now() - 172800000).toISOString(), kind: '攻略',
-      page: '种植',
-      body: '果王那段建议补一句：四个作物必须同一生长周期才能合成。',
-      status: 'pending', files: [],
-    },
-  ];
 
   function fmt(ts) {
     const d = new Date(ts);
@@ -62,7 +42,6 @@ const BUCKET = 'submissions';
   }
 
   async function signUrl(path) {
-    if (demo) return '';
     const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${BUCKET}/${path}`, {
       method: 'POST',
       headers: {
@@ -115,7 +94,6 @@ const BUCKET = 'submissions';
   }
 
   async function load() {
-    if (demo) { await render(DEMO); return; }
     say('加载中…');
     const r = await fetch(
       `${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc&limit=50`, {
@@ -132,7 +110,7 @@ const BUCKET = 'submissions';
 
   root.addEventListener('click', async (e) => {
     const b = e.target.closest('button[data-st]');
-    if (!b || demo) return;
+    if (!b) return;
     b.disabled = true;
     const id = b.getAttribute('data-id');
     const st = b.getAttribute('data-st');
@@ -153,6 +131,7 @@ const BUCKET = 'submissions';
   if (loginBtn) {
     loginBtn.addEventListener('click', async () => {
       const email = (emailEl.value || '').trim();
+      say('');
       const password = passEl.value || '';
       if (!email || !password) { say('请输入邮箱和密码', 'err'); return; }
       say('登录中…');
@@ -161,11 +140,12 @@ const BUCKET = 'submissions';
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
+      const j = await r.json().catch(() => ({}));
       if (!r.ok) {
-        say('登录失败：邮箱或密码不正确（也确认已在 Supabase 创建该用户）', 'err');
+        const why = j.error_description || j.msg || j.message || ('HTTP ' + r.status);
+        say('登录失败：' + why, 'err');
         return;
       }
-      const j = await r.json();
       token = j.access_token;
       sessionStorage.setItem('xbgd_admin_token', token);
       showApp();
@@ -173,21 +153,11 @@ const BUCKET = 'submissions';
     });
   }
 
-  const demoBtn = document.getElementById('admin-demo-btn');
-  if (demoBtn) {
-    demoBtn.addEventListener('click', async () => {
-      demo = true;
-      showApp();
-      say('当前是示例数据预览，未连接真实投稿。', '');
-      await load();
-    });
-  }
 
   const logoutBtn = document.getElementById('admin-logout');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
       token = '';
-      demo = false;
       sessionStorage.removeItem('xbgd_admin_token');
       listBox.innerHTML = '';
       loginBox.style.display = 'block';
