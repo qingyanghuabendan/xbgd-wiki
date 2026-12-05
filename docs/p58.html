@@ -22,7 +22,6 @@
 <a class='tn-home' href='index.html'>🏠 首页</a>
 <div class='tn-group'><button type='button' class='tn-btn'>常用内容<span class='tn-caret'>▾</span></button><div class='tn-drop'><a class='' href='p02.html'>种植</a><a class='' href='p03.html'>杂交</a><a class='' href='p04.html'>烹饪</a><a class='' href='p40.html'>星海旅行</a><a class='' href='p09.html'>星湾 · 友邻</a><a class='' href='p59.html'>特殊节日 · 纪念日</a></div></div>
 <div class='tn-group'><button type='button' class='tn-btn'>图鉴总览<span class='tn-caret'>▾</span></button><div class='tn-drop'><a class='' href='p05.html'>生物</a><a class='' href='p06.html'>植物</a><a class='' href='p07.html'>菜肴</a><a class='' href='p08.html'>露卡果实</a><a class='' href='p10.html'>杂物</a><a class='' href='p45.html'>服饰</a><a class='' href='p44.html'>家具</a></div></div>
-<div class='tn-group on'><button type='button' class='tn-btn'>投稿<span class='tn-caret'>▾</span></button><div class='tn-drop'><a class='here' href='p58.html'>投稿</a></div></div>
 </nav>
 <div class='overlay' id='overlay'></div>
 
@@ -31,18 +30,50 @@
 <main>
 <div class='crumb'><a href='index.html'>首页</a> <span>/</span> 投稿</div>
 <div style="font-size:24px;font-weight:bold;padding:2px 0 8px;border-bottom:2px solid #f2d98a;margin:6px 0 14px;">投稿</div>
-<p><b>欢迎投稿！</b>本站是纯静态站点（托管在 GitHub Pages），没有服务器，所以投稿走 <b>GitHub Issue</b>：你提交的内容会公开在仓库里，我确认后合并进页面。</p>
-<h2 id='s1'>怎么投稿</h2>
-<ol><li>点击下面按钮，用 GitHub 账号登录后新建 Issue；</li><li>标题写清楚要改的页面与内容，例如「生物图鉴：断沟龙虾 体长 31.00 - 62.00cm」；</li><li>正文写清楚具体情况，<b>图片可以直接拖拽进编辑框</b>（GitHub 会自动上传并插入链接）。</li></ol>
-<div style="margin:18px 0;">
+<p><b>欢迎投稿！</b>内容会先进入待审列表，我核对后再更新到页面。</p>
+<div id='submit-notice' style='display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#fff7e6;border:1px solid #f0d9a8;font-size:13.5px;line-height:1.8;'>
+<p>线上投稿表单暂未开启（还没接入后端）。请使用下方 GitHub Issue 投稿，同样可以附截图。</p>
+</div>
+<form id='submit-form' class='submit-form' onsubmit='return false;'>
+<div class='sf-row'>
+<label>投稿类型</label>
+<select name='kind'>
+<option value='纠错'>图鉴纠错</option>
+<option value='新增'>新增条目</option>
+<option value='攻略'>攻略补充</option>
+<option value='排版'>排版 / 建议</option>
+</select>
+</div>
+<div class='sf-row'>
+<label>相关页面 / 条目</label>
+<input name='page' type='text' placeholder='例如：生物图鉴 · 断沟龙虾'>
+</div>
+<div class='sf-row'>
+<label>具体内容 <span class='req'>*</span></label>
+<textarea name='body' rows='6' placeholder='写清楚哪里错了、正确内容是什么；新增条目请附上名称、品质、数值等'></textarea>
+</div>
+<div class='sf-row'>
+<label>图片（可选，可多选，单张 ≤5MB）</label>
+<input id='submit-files' name='files' type='file' accept='image/*' multiple>
+</div>
+<div class='sf-row'>
+<label>联系方式（可选）</label>
+<input name='contact' type='text' placeholder='QQ / 邮箱 / B站，方便我回你'>
+</div>
+<button id='submit-btn' class='submit-btn' type='submit'>提交投稿</button>
+<div id='submit-status' class='submit-status'></div>
+</form>
+<h2 id='s1'>也可以走 GitHub Issue</h2>
+<p>没有账号也能看，但提交需要 GitHub 账号。<b>图片可以直接拖进编辑框</b>，GitHub 会自动上传。</p>
+<div style="margin:16px 0;">
 <a class="submit-btn" href="https://github.com/qingyanghuabendan/xbgd-wiki/issues/new" target="_blank" rel="noopener">✍ 新建投稿 Issue</a>
 </div>
 <h2 id='s2'>可以投什么</h2>
 <ul><li><b>图鉴纠错</b>：名称、品质、体长、产出、分类等写错的地方；</li><li><b>新增条目</b>：新生物 / 新菜谱 / 新服饰 / 新家具（请附截图）；</li><li><b>攻略补充</b>：机制说明、玩法技巧、注意事项；</li><li><b>排版建议</b>：哪块看不清楚、哪里想加图表。</li></ul>
 <h2 id='s3'>注意事项</h2>
-<ul><li>尽量附游戏内截图，方便我核对数值与名称；</li><li>只上传自己截的图，不要搬运他人未授权的图片；</li><li>投稿会公开显示在 Issue 列表里，请勿填写个人信息。</li></ul>
-<h2 id='s4'>也可以直接在仓库提</h2>
-<p>仓库地址：https://github.com/qingyanghuabendan/xbgd-wiki</p>
+<ul><li>尽量附游戏内截图，方便核对数值与名称；</li><li>只上传自己截的图，不要搬运他人未授权的图片；</li><li>联系方式可留空，留了我才能回你。</li></ul>
+<h2 id='s4'>仓库</h2>
+<p>https://github.com/qingyanghuabendan/xbgd-wiki</p>
 <div class='site-foot'>
 <div>本页为《星布谷地》玩家图鉴资料页，内容整理自玩家资料站与游戏内数据，仅供参考；游戏版本更新后数据可能滞后。</div>
 <div>玩家自行收集自制wiki，由 GitHub Pages 静态托管；与游戏官方 无隶属关系。欢迎在仓库提 Issue 纠错补漏。</div>
@@ -56,5 +87,6 @@
 <script src='pager.js'></script>
 <script src='countdown.js'></script>
 <script src='copy.js'></script>
+<script src='submit.js'></script>
 </body>
 </html>
