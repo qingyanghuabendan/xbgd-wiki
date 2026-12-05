@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796488973');
+  background-image:url('assets/bg.jpg?v=1796489970');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -698,3 +698,49 @@ main:not(.home-main){margin:16px auto 48px;}
 .submit-status{margin-top:10px;font-size:13.5px;line-height:1.7;min-height:20px;}
 .submit-status.ok{color:#2e7d32;}
 .submit-status.err{color:#c0392b;}
+
+/* ===== 投稿审核页 ===== */
+.admin-login{
+  max-width:460px;margin:14px 0;padding:18px;border:1px solid #e3d9c6;
+  border-radius:12px;background:#fffdf6;
+}
+.admin-login .al-title{font-size:16px;font-weight:700;margin-bottom:12px;color:#4a4438;}
+.admin-login .submit-btn{margin-right:8px;}
+.admin-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:10px 0 6px;font-size:13.5px;color:#6b6459;
+}
+.admin-list{margin-top:6px;}
+.adm-card{
+  border:1px solid #e3d9c6;border-radius:12px;background:#fffdf6;
+  padding:12px 14px;margin:0 0 12px;
+}
+.adm-card.pending{border-left:4px solid #d9a441;}
+.adm-card.done{border-left:4px solid #4c9a5b;}
+.adm-card.rej{opacity:.7;border-left:4px solid #b9554c;}
+.adm-card header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;}
+.adm-kind{
+  background:#c9a227;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;
+}
+.adm-page{font-weight:600;font-size:14px;color:#3b3630;}
+.adm-badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid #d8cdb6;}
+.adm-badge.pending{color:#a97b1f;border-color:#e2c07a;background:#fff6e0;}
+.adm-badge.done{color:#2e7d32;border-color:#a9d3b0;background:#eef8f0;}
+.adm-badge.rej{color:#a8443b;border-color:#e0b3ae;background:#fdf0ef;}
+.adm-card header time{margin-left:auto;font-size:12px;color:#9b9487;}
+.adm-body{margin:0 0 10px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word;}
+.adm-imgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.adm-imgs img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #e3d9c6;}
+.adm-file{font-size:12px;color:#8b8375;background:#f4efe4;padding:4px 8px;border-radius:6px;}
+.adm-card footer{display:flex;align-items:center;gap:8px;}
+.adm-btn{
+  border:1px solid #d8cdb6;background:#fff;border-radius:8px;padding:5px 12px;
+  font:inherit;font-size:13px;cursor:pointer;color:#4a4438;
+}
+.adm-btn.ok{background:#4c9a5b;border-color:#4c9a5b;color:#fff;}
+.adm-btn.no{background:#fff;border-color:#d99;color:#a8443b;}
+.adm-btn.ghost{background:transparent;border-color:#c9a227;color:#9a7a1a;}
+.adm-btn:disabled{opacity:.5;cursor:not-allowed;}
+.adm-id{margin-left:auto;font-size:12px;color:#b3aa99;}
+.adm-empty{padding:22px;text-align:center;color:#9b9487;background:#fffdf6;
+  border:1px dashed #e0d6c0;border-radius:12px;font-size:14px;}

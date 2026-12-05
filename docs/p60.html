@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='description' content='投稿审核 —— 星布谷地 图鉴 WIKI'>
+<title>投稿审核 | 星布谷地 图鉴 WIKI</title>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<header class='topbar'>
+<button class='menu-btn' id='menuBtn' aria-label='菜单'>☰</button>
+<a class='brand' href='index.html'>星布谷地<span class='dot'>·</span>图鉴 WIKI</a>
+<span class='spacer'></span>
+<div class='search-wrap'>
+<input id='searchInput' type='search' placeholder='搜索页面 / 图鉴条目…' autocomplete='off'>
+<div class='search-results' id='searchResults'></div>
+</div>
+<a class='topbar-cta' href='p58.html'>✍ 投稿</a>
+</header>
+<nav class='topnav' id='topnav'>
+<a class='tn-home' href='index.html'>🏠 首页</a>
+<div class='tn-group'><button type='button' class='tn-btn'>常用内容<span class='tn-caret'>▾</span></button><div class='tn-drop'><a class='' href='p02.html'>种植</a><a class='' href='p03.html'>杂交</a><a class='' href='p04.html'>烹饪</a><a class='' href='p40.html'>星海旅行</a><a class='' href='p09.html'>星湾 · 友邻</a><a class='' href='p59.html'>特殊节日 · 纪念日</a></div></div>
+<div class='tn-group'><button type='button' class='tn-btn'>图鉴总览<span class='tn-caret'>▾</span></button><div class='tn-drop'><a class='' href='p05.html'>生物</a><a class='' href='p06.html'>植物</a><a class='' href='p07.html'>菜肴</a><a class='' href='p08.html'>露卡果实</a><a class='' href='p10.html'>杂物</a><a class='' href='p45.html'>服饰</a><a class='' href='p44.html'>家具</a></div></div>
+</nav>
+<div class='overlay' id='overlay'></div>
+
+<div class='layout'>
+
+<main>
+<div class='crumb'><a href='index.html'>首页</a> <span>/</span> 投稿审核</div>
+<div style="font-size:24px;font-weight:bold;padding:2px 0 8px;border-bottom:2px solid #f2d98a;margin:6px 0 14px;">投稿审核</div>
+<div id='admin-app'>
+<div id='admin-login' class='admin-login'>
+<div class='al-title'>投稿审核 · 登录</div>
+<div class='sf-row'>
+<label>管理员邮箱</label>
+<input id='admin-email' type='email' placeholder='你在 Supabase 创建的管理员邮箱'>
+</div>
+<div class='sf-row'>
+<label>密码</label>
+<input id='admin-password' type='password' placeholder='密码'>
+</div>
+<button id='admin-login-btn' class='submit-btn' type='button'>登录</button>
+<button id='admin-demo-btn' class='adm-btn ghost' type='button'>看示例效果</button>
+</div>
+<div id='admin-bar' class='admin-bar' style='display:none;'>
+<span>共 <b id='admin-count'>-</b> 条</span>
+<button id='admin-logout' class='adm-btn ghost' type='button'>退出登录</button>
+</div>
+<div id='admin-status' class='submit-status'></div>
+<div id='admin-list' class='admin-list' style='display:none;'></div>
+</div>
+<div class='site-foot'>
+<div>本页为《星布谷地》玩家图鉴资料页，内容整理自玩家资料站与游戏内数据，仅供参考；游戏版本更新后数据可能滞后。</div>
+<div>玩家自行收集自制wiki，由 GitHub Pages 静态托管；与游戏官方 无隶属关系。欢迎在仓库提 Issue 纠错补漏。</div>
+</div>
+
+</main>
+</div>
+<button class='totop' id='totop' title='回到顶部'>↑</button>
+<script src='search.js'></script>
+<script src='filters.js'></script>
+<script src='pager.js'></script>
+<script src='countdown.js'></script>
+<script src='copy.js'></script>
+<script src='submit.js'></script>
+<script src='admin.js'></script>
+</body>
+</html>
