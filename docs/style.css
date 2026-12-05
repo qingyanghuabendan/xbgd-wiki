@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796465162');
+  background-image:url('assets/bg.jpg?v=1796488013');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -653,4 +653,28 @@ main:not(.home-main){margin:16px auto 48px;}
 }
 @media (max-width:720px){
   .ev-code-grid{grid-template-columns:1fr;}
+}
+
+/* ===== 顶栏投稿按钮 ===== */
+.topbar-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-left:10px;padding:7px 15px;border-radius:999px;
+  background:linear-gradient(135deg,#c9a227,#a8763f);
+  color:#fff;font-size:13.5px;font-weight:700;
+  text-decoration:none;white-space:nowrap;flex:none;
+  box-shadow:0 2px 8px rgba(168,118,63,.35);
+}
+.topbar-cta:hover{filter:brightness(1.08);}
+
+/* ===== 投稿页主按钮 ===== */
+.submit-btn{
+  display:inline-block;padding:13px 24px;border-radius:12px;
+  background:linear-gradient(135deg,#c9a227,#8a5f2f);
+  color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;
+  box-shadow:0 8px 20px rgba(168,118,63,.4);
+}
+.submit-btn:hover{filter:brightness(1.08);}
+
+@media (max-width:720px){
+  .topbar-cta{padding:6px 10px;font-size:12.5px;margin-left:6px;}
 }
