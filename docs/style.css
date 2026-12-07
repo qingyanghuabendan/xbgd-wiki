@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796634497');
+  background-image:url('assets/bg.jpg?v=1796635150');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -750,3 +750,12 @@ main:not(.home-main){margin:16px auto 48px;}
   display:block;width:38px;height:38px;margin:0 0 6px;
   border-radius:8px;object-fit:contain;background:#fff6e2;
 }
+
+/* ===== 好星友市集 ===== */
+.market-open{margin:16px 0;}
+.notice-red{
+  color:#d9534f;font-weight:600;line-height:1.9;
+  margin:10px 0;padding:10px 14px;
+  border-left:3px solid #d9534f;background:rgba(217,83,79,.08);border-radius:6px;
+}
+.notice-plain{line-height:1.9;margin:10px 0;}
