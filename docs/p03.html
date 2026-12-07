@@ -36,32 +36,35 @@
 种植花卉可以用来染发，金色品质的花卉可以去星空街市处找妮妙花5朵用来染发或者花10朵兑换魔法泡泡。染发有概率会出现失败变成爆炸头。</p>
 <h3 id='s1'>杂交类型</h3>
 <p>花卉杂交主要分为两类：<br>
-异色同种杂交：将不同颜色的同种花混种，使其发生杂交。<br>
-同色同种自交：将相同颜色、相同种类的花种植在一起，使其自交。</p>
+异色同种杂交：将不同颜色的同种花混种，使其进行异色杂交。<br>
+同色同种杂交：将相同品种且相同颜色的花种植在一起，可使其进行同色杂交。</p>
 <h3 id='s2'>核心规则</h3>
-<p>品质限制：只有同一品质的花朵，才可以进行自交或杂交，并诞生下一品质的花朵。<br>
+<p>培育鲜花：培育鲜花能够获得更多颜色的花朵，妆点星球或用于染发。<br>
+将同一品种的花株相邻种植，并坚持每天浇水，在新的一天时将有概率在相邻空地生长出新的花株，新的花株有可能出现更稀有的颜色。<br>
+访客或友邻浇水，将提高培育出新色花株的概率。<br>
+只有特定颜色的花株组合，才可能培育出新色花株，可自行探索尝试不同的组合。<br>
+品质限制：只有同一品质的花朵，才可以进行自交或杂交，并诞生下一品质的花朵。<br>
 相邻判定：以花朵自身为中心，周围一圈八格内存在可杂交或可自交的花朵，即视为满足相邻条件。<br>
-浇水条件：浇水是产生新花的必要条件，未浇水不会生成新花。邀请好友浇水时，新花生成概率会有所提高。若遇到天气为下雨天或下雪天则可以不用浇水，花会自动变成浇水状态。<br>
+浇水条件：浇水是产生新花的必要条件，未浇水不会生成新花。邀请好友浇水时，新花生成概率会有所提高。若遇到天气为下雨天或下雪天则可以不用浇水，花会自动变成浇水状态。每天最多可浇水 5 次（至多 6 次）：玩家自己 1 次、访客可浇 4 次，友邻还可以额外浇 1 次。<br>
 每日上限：每日杂交出新品质的花朵存在上限。</p>
 <h3 id='s3'>推荐阵型</h3>
+<div style="color:#d9534f;font-weight:600;line-height:1.9;margin:8px 0;padding:10px 14px;border-left:3px solid #d9534f;background:rgba(217,83,79,.08);border-radius:6px;">只要满足 AB 必须是杂交配方里的组合，才能产生出新的花；不满足这个条件，这个组合周围四格的空位中不会产出新花。A 和 B 必须在对方周围 8 格里的任意一个位置，都能进行杂交；必须浇花才有机会进行杂交判定。进行杂交时会出现杂交判定失败的情况，失败时会在周围四格里的空位中产出 A 和 B 其中一个。若出花，但 A、B 花卉自身周围四个方向均无空置地块，会出现新花把其他花卉挤掉来产生新花。进行路面铺设只能使用前面两个带有左下角可种植标志的土地块来铺地板，其他的会判定该地块不可种花。</div><br>
 <p>阵型并非唯一，只需保证可杂交或可自交的花朵处于八格相邻范围内即可。以下为最简示例。<br>
 设 A、B 代表不同颜色的同种花。<br>
 两色杂交：</p>
 <div class='table-scroll'><table class='wikitable'>
-<tr><td>A</td><td>B</td><td>A</td></tr>
-<tr><td>B</td><td>A</td><td>B</td></tr>
-<tr><td>A</td><td>B</td><td>A</td></tr>
+<tr><td>A</td><td>B</td></tr>
+<tr><td>A</td><td>B</td></tr>
 </table></div>
 <div class='table-scroll'><table class='wikitable'>
-<tr><td>A</td><td></td><td>A</td></tr>
-<tr><td></td><td>B</td><td></td></tr>
-<tr><td>A</td><td></td><td>A</td></tr>
+<tr><td>A</td><td>B</td></tr>
+<tr><td>B</td><td>A</td></tr>
 </table></div>
-<p>单色自交：</p>
+<p>同色杂交：</p>
 <div class='table-scroll'><table class='wikitable'>
-<tr><td>A</td><td>A</td><td>A</td></tr>
-<tr><td>A</td><td>A</td><td>A</td></tr>
-<tr><td>A</td><td>A</td><td>A</td></tr>
+<tr><td>A</td><td>A</td></tr>
+<tr><td>A</td><td>A</td></tr>
+<tr><td>A</td><td>A</td></tr>
 </table></div>
 <h3 id='s4'>退化机制</h3>
 <p>杂交花存在采集退化机制：蓝色累计采摘7次后，会退化为普通颜色。紫色六次，金色五次。</p>
@@ -80,7 +83,7 @@
 <tr data-param1="朱顶红" data-param2="蓝色" data-param3="塔法初始花种"><td>朱顶红</td><td>塔法初始花种</td><td></td><td>白+红</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">奶桃</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
 <tr data-param1="朱顶红" data-param2="蓝色" data-param3="塔法初始花种"><td>朱顶红</td><td>塔法初始花种</td><td></td><td>橘+橘</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">雀黄</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
 <tr data-param1="朱顶红" data-param2="紫色" data-param3="塔法初始花种"><td>朱顶红</td><td>塔法初始花种</td><td></td><td>雀黄+雀黄</td><td><span style="color:#c9a6ff;text-shadow:0 0 1px rgba(0,0,0,.45);">青夏</span> </td><td><span style="color:#c9a6ff;text-shadow:0 0 1px rgba(0,0,0,.45);">紫色</span> </td></tr>
-<tr data-param1="雏菊" data-param2="蓝色" data-param3="禾夏初始花种"><td>雏菊</td><td>禾夏初始花种</td><td></td><td>白+黄</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">香槟</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
+<tr data-param1="雏菊" data-param2="蓝色" data-param3="禾夏初始花种"><td>雏菊</td><td>禾夏初始花种</td><td></td><td>白+黄</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">淡粉（雏菊）</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
 <tr data-param1="雏菊" data-param2="蓝色" data-param3="禾夏初始花种"><td>雏菊</td><td>禾夏初始花种</td><td></td><td>青+青</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">青夏</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
 <tr data-param1="雏菊" data-param2="紫色" data-param3="禾夏初始花种"><td>雏菊</td><td>禾夏初始花种</td><td></td><td>香槟+青夏</td><td><span style="color:#c9a6ff;text-shadow:0 0 1px rgba(0,0,0,.45);">堇紫</span> </td><td><span style="color:#c9a6ff;text-shadow:0 0 1px rgba(0,0,0,.45);">紫色</span> </td></tr>
 <tr data-param1="月季" data-param2="蓝色" data-param3="禾夏初始花种"><td>月季</td><td>禾夏初始花种</td><td></td><td>青+青</td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">奶黄</span> </td><td><span style="color:#8ab4ff;text-shadow:0 0 1px rgba(0,0,0,.45);">蓝色</span> </td></tr>
