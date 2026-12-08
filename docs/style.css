@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796706831');
+  background-image:url('assets/bg.jpg?v=1796706883');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -759,3 +759,8 @@ main:not(.home-main){margin:16px auto 48px;}
   border-left:3px solid #d9534f;background:rgba(217,83,79,.08);border-radius:6px;
 }
 .notice-plain{line-height:1.9;margin:10px 0;}
+
+/* 星海旅行：特殊宝箱配图 */
+.island-chest{margin:12px 0 18px;text-align:center;}
+.island-chest img{max-width:220px;width:100%;border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);}
