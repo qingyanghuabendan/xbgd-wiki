@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796887089');
+  background-image:url('assets/bg.jpg?v=1796887403');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -845,3 +845,10 @@ main:not(.home-main){margin:16px auto 48px;}
 .mkt-publish{background:#2b2f36;color:#fff;}
 
 .mkt-tab-inline:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(1);}
+
+.mkt-pick{position:absolute;z-index:300;background:#fff;border:1px solid #e0d6c0;
+  border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.14);padding:6px;display:flex;
+  flex-direction:column;gap:4px;min-width:112px;}
+.mkt-pick button{border:0;background:transparent;font:inherit;font-size:12.5px;padding:6px 10px;
+  border-radius:6px;cursor:pointer;color:#4a4438;white-space:nowrap;text-align:left;}
+.mkt-pick button:hover{background:#f6efdf;}

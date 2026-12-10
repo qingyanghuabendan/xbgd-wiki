@@ -28,6 +28,27 @@
 
   const el = (id) => document.getElementById(id);
 
+  function copyText(text) {
+    const s = String(text == null ? '' : text);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(s);
+        return true;
+      }
+    } catch (e) { /* 继续用回退方案 */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = s;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    } catch (e) { return false; }
+  }
+
   function colorOf(name) {
     let h = 0;
     for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 997;
@@ -66,6 +87,13 @@
     document.querySelectorAll('.mkt-left').forEach((n) => { n.textContent = fmtLeft(left); });
   }
 
+  function starCodeOf(uid) {
+    const s = String(uid).replace(/\D/g, '');
+    let h = 0;
+    for (const ch of s) h = (h * 131 + ch.charCodeAt(0)) % 999983;
+    return 'XK' + String(h).padStart(6, '0');
+  }
+
   function entryHtml(r) {
     const i = colorOf(r.name);
     const ico = (r.name || '?').slice(0, 1);
@@ -78,7 +106,8 @@
       + '</span>'
       + `<span class="mkt-price"><i class="mkt-coin"></i>${r.price}</span>`
       + `<button class="mkt-copybtn" data-uid="${r.uid}" data-name="${r.name}" `
-      + `data-price="${r.price}">复制${badge}</button>`
+      + `data-price="${r.price}" data-star="${r.star ? starCodeOf(r.uid) : ''}">`
+      + `复制${badge}</button>`
       + '</div>';
   }
 
@@ -109,13 +138,52 @@
     tick();
   }
 
-  // 单条复制
+  // 单条复制：有星空码就弹选择，无则直接复制 UID
+  let pickMenu = null;
+
+  function closePick() {
+    if (pickMenu && pickMenu.parentNode) pickMenu.parentNode.removeChild(pickMenu);
+    pickMenu = null;
+  }
+
+  function openPick(btn) {
+    closePick();
+    const star = btn.dataset.star;
+    const uid = btn.dataset.uid;
+    const menu = document.createElement('div');
+    menu.className = 'mkt-pick';
+    menu.innerHTML = '<button data-act="uid">复制 UID</button>'
+      + '<button data-act="star">复制星空码</button>';
+    menu.addEventListener('click', (ev) => {
+      const b2 = ev.target.closest('button[data-act]');
+      if (!b2) return;
+      const val = b2.dataset.act === 'star' ? star : uid;
+      copyText(val);
+      el('mkt-tip').textContent = (b2.dataset.act === 'star' ? '已复制星空码：' : '已复制 UID：') + val;
+      closePick();
+    });
+    document.body.appendChild(menu);
+    const r = btn.getBoundingClientRect();
+    menu.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    menu.style.left = Math.max(8, r.right + window.scrollX - 120) + 'px';
+    pickMenu = menu;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (pickMenu && !e.target.closest('.mkt-pick') && !e.target.closest('.mkt-copybtn')) {
+      closePick();
+    }
+  });
+
   root.addEventListener('click', (e) => {
     const b = e.target.closest('.mkt-copybtn');
     if (!b) return;
-    const text = `${b.dataset.uid} ${b.dataset.name} ${b.dataset.price}`;
-    navigator.clipboard?.writeText(text);
-    el('mkt-tip').textContent = '已复制：' + text;
+    if (b.dataset.star) {
+      openPick(b);
+    } else {
+      copyText(b.dataset.uid);
+      el('mkt-tip').textContent = '已复制 UID：' + b.dataset.uid;
+    }
   });
 
   // 分享弹窗
@@ -157,7 +225,7 @@
   el('mkt-publish').addEventListener('click', () => {
     const items = state.mine.map((r) => `${r.name} ${r.price}`).join('，');
     const text = `UID: ${state.uid} 今日菜市：${items}`;
-    navigator.clipboard?.writeText(text);
+    copyText(text);
     closeShare();
     el('mkt-tip').textContent = '已复制分享内容：' + text;
   });
@@ -167,17 +235,17 @@
     if (state.starCode) {
       el('mkt-copy-menu').classList.toggle('is-hidden');
     } else {
-      navigator.clipboard?.writeText(state.uid);
+      copyText(state.uid);
       el('mkt-tip').textContent = '已复制 UID：' + state.uid;
     }
   });
   el('mkt-copy-uid').addEventListener('click', () => {
-    navigator.clipboard?.writeText(state.uid);
+    copyText(state.uid);
     el('mkt-copy-menu').classList.add('is-hidden');
     el('mkt-tip').textContent = '已复制 UID：' + state.uid;
   });
   el('mkt-copy-star').addEventListener('click', () => {
-    navigator.clipboard?.writeText(state.starCode);
+    copyText(state.starCode);
     el('mkt-copy-menu').classList.add('is-hidden');
     el('mkt-tip').textContent = '已复制星空码：' + state.starCode;
   });
