@@ -35,6 +35,65 @@
 <div class="market-open"><a class="submit-btn" href="https://act.mihoyo.com/planet/event/e20261204market-r3pqf8/index.html?game_biz=hyg_cn&mhy_presentation_style=fullscreen&mhy_auth_required=true&mhy_hide_status_bar=true&mode=fullscreen&win_mode=fullscreen" target="_blank" rel="noopener">🔗 打开官方「好星友市集」</a></div>
 <div class="notice-red">该功能版块为官方米游社里的功能，给的网页是直接跳转到官方功能的页面，不会收集每位种星人的任何隐私信息。</div>
 <div class="notice-plain">该功能均为官方提供种星人的菜市看板以及商店看板功能。</div>
+<h2 id='s1'>菜市 · 商店看板</h2>
+<div id="mkt-app" class="mkt-app">
+<div class="mkt-card">
+<div class="mkt-bar">
+<span class="mkt-title">🌿 今日菜市</span>
+<span class="mkt-refresh">下次刷新时间 <b class="mkt-left">--:--:--</b></span>
+<button class="mkt-help" data-tip="菜价每天凌晨 6 点刷新；实际价格以官方页面为准。">?</button>
+<span class="mkt-bar-right">
+<button id="mkt-refresh" class="mkt-pill">🔄 换一批</button>
+<button id="mkt-filter-btn" class="mkt-pill">▽ 筛选</button>
+<button id="mkt-share" class="mkt-share">🍃 分享</button>
+</span>
+</div>
+<div id="mkt-market-grid" class="mkt-list"></div>
+</div>
+<div id="mkt-shop-card" class="mkt-card is-hidden">
+<div class="mkt-bar mkt-bar-shop">
+<span class="mkt-title">🛍 今日商店</span>
+<span class="mkt-refresh">下次刷新时间 <b class="mkt-left">--:--:--</b></span>
+<button class="mkt-help" data-tip="商店每天凌晨 6 点刷新。">?</button>
+</div>
+<div id="mkt-shop-grid" class="mkt-list"></div>
+</div>
+<div class="mkt-toolbar">
+<span class="mkt-uidwrap">UID：<b id="mkt-uid">—</b><button id="mkt-copy" class="mkt-mini">复制</button>
+<div id="mkt-copy-menu" class="mkt-menu is-hidden">
+<button id="mkt-copy-uid">复制 UID</button>
+<button id="mkt-copy-star">复制星空码</button>
+</div>
+</span>
+<button id="mkt-tab-market" class="mkt-tab is-on">今日菜市</button>
+<button id="mkt-tab-shop" class="mkt-tab">今日商店</button>
+</div>
+<div id="mkt-filters" class="mkt-filters is-hidden">
+<input id="mkt-keyword" type="search" placeholder="搜索作物名称">
+<button id="mkt-sort-high" class="mkt-chip is-on">最高价</button>
+<button id="mkt-sort-low" class="mkt-chip">最低价</button>
+<button id="mkt-refresh" class="mkt-chip">换一批</button>
+</div>
+<div class="mkt-bottom">
+<button id="mkt-login" class="mkt-btn mkt-login">登录</button>
+<div id="mkt-login-note" class="mkt-note is-hidden">本站为静态页面，无法保存账号信息。扫码登录请点上方「打开官方『好星友市集』」进入官方页面完成。</div>
+</div>
+<div id="mkt-modal" class="mkt-modal is-hidden">
+<div class="mkt-sheet">
+<div class="mkt-sheet-bar">
+<span class="mkt-sheet-title">📤 发布信息</span>
+<button id="mkt-modal-x" class="mkt-x" aria-label="关闭">×</button>
+</div>
+<div class="mkt-sheet-sub">本次分享截止 <b id="mkt-deadline">--</b></div>
+<div id="mkt-modal-list" class="mkt-list mkt-list-modal"></div>
+<div class="mkt-sheet-foot">
+<button id="mkt-cancel" class="mkt-sheet-btn">取消</button>
+<button id="mkt-publish" class="mkt-sheet-btn mkt-publish">发布信息</button>
+</div>
+</div>
+</div>
+<div id="mkt-tip" class="mkt-tip"></div>
+</div>
 <div class='site-foot'>
 <div>本页为《星布谷地》玩家图鉴资料页，内容整理自玩家资料站与游戏内数据，仅供参考；游戏版本更新后数据可能滞后。</div>
 <div>玩家自行收集自制wiki，由 GitHub Pages 静态托管；与游戏官方 无隶属关系。欢迎在仓库提 Issue 纠错补漏。</div>
@@ -50,5 +109,6 @@
 <script src='copy.js'></script>
 <script src='submit.js'></script>
 <script src='admin.js'></script>
+<script src='market.js'></script>
 </body>
 </html>
