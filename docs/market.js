@@ -1,20 +1,16 @@
 /* 好星友市集 —— 菜市/商店看板
- * 数据来源：assets/market.json（由维护者按官方页面截图更新）
+ * 数据来源：assets/market.json（维护者按官方页面截图更新）
  */
 (function () {
   const root = document.getElementById('mkt-app');
   if (!root) return;
 
   const UID_KEY = 'xbgd_mkt_uid';
-  const ICON = {
-    小麦: '🌾', 水稻: '🌾', 番茄: '🍅', 土豆: '🥔', 玉米: '🌽', 黄瓜: '🥒',
-    胡萝卜: '🥕', 蘑菇: '🍄', 草莓: '🍓', 蓝莓: '🫐', 菠萝: '🍍', 芒果: '🥭',
-    火龙果: '🐉', 甜瓜: '🍈', 辣椒: '🌶', 茄子: '🍆', 竹笋: '🎋', 水果: '🍎',
-    红木: '🪵', 石英: '💎', 竹竿: '🎋',
-  };
+  const PALETTE = ['#e8efcd', '#f3e2c6', '#f2d9d3', '#dbe7f3', '#eee0f0', '#e3efd9'];
+  const TEXT = ['#5c6b28', '#8a6a2f', '#a4553f', '#3f5f80', '#7a4f7d', '#4e6b39'];
 
   const state = {
-    uid: localStorage.getItem(UID_KEY) || '102330751',
+    uid: localStorage.getItem(UID_KEY) || '',
     starCode: '',
     panel: 'market',
     filtersOpen: false,
@@ -22,10 +18,21 @@
     order: 'high',
     market: [],
     shop: [],
+    mine: [
+      { name: '小麦', price: 9 },
+      { name: '水稻', price: 11 },
+      { name: '辣椒', price: 17 },
+    ],
     updated: '',
   };
 
   const el = (id) => document.getElementById(id);
+
+  function colorOf(name) {
+    let h = 0;
+    for (const ch of name) h = (h * 31 + ch.codePointAt(0)) % 997;
+    return h % PALETTE.length;
+  }
 
   function sortRows(rows) {
     return rows.slice().sort((a, b) => (
@@ -33,7 +40,7 @@
     ));
   }
 
-  function current() {
+  function currentRows() {
     const base = state.panel === 'shop' ? state.shop : state.market;
     const kw = state.keyword.trim();
     return sortRows(base.filter((r) => !kw || r.name.includes(kw)));
@@ -60,29 +67,38 @@
   }
 
   function entryHtml(r) {
-    const ico = ICON[r.name] || '🌱';
+    const i = colorOf(r.name);
+    const ico = (r.name || '?').slice(0, 1);
     const badge = r.star ? '<small>有星空码</small>' : '';
     return '<div class="mkt-entry">'
-      + `<span class="mkt-ico">${ico}</span>`
+      + `<span class="mkt-ico" style="background:${PALETTE[i]};color:${TEXT[i]}">${ico}</span>`
       + '<span class="mkt-info">'
       + `<span class="mkt-uid">UID: ${r.uid}</span>`
       + `<span class="mkt-name">${r.name}</span>`
       + '</span>'
       + `<span class="mkt-price"><i class="mkt-coin"></i>${r.price}</span>`
-      + `<button class="mkt-copybtn" data-uid="${r.uid}" data-name="${r.name}" data-price="${r.price}">复制${badge}</button>`
+      + `<button class="mkt-copybtn" data-uid="${r.uid}" data-name="${r.name}" `
+      + `data-price="${r.price}">复制${badge}</button>`
       + '</div>';
   }
 
-  function render() {
-    el('mkt-uid').textContent = state.uid;
-    const rows = current();
-    const html = rows.map(entryHtml).join('')
+  function listHtml(rows) {
+    return rows.map(entryHtml).join('')
       || '<div class="mkt-empty">没有匹配的作物</div>';
-    el('mkt-market-grid').innerHTML = state.panel === 'market' ? html : el('mkt-market-grid').innerHTML;
-    el('mkt-shop-grid').innerHTML = state.panel === 'shop' ? html : el('mkt-shop-grid').innerHTML;
+  }
 
-    el('mkt-shop-card').classList.toggle('is-hidden', state.panel !== 'shop');
-    root.querySelector('.mkt-card').classList.toggle('is-hidden', state.panel !== 'market');
+  function render() {
+    el('mkt-uid').textContent = state.uid || '未登录';
+    el('mkt-copy').disabled = !state.uid;
+    el('mkt-copy').title = state.uid ? '' : '登录后可复制 UID';
+
+    el('mkt-market-grid').innerHTML = listHtml(sortRows(state.market.filter(
+      (r) => !state.keyword.trim() || r.name.includes(state.keyword.trim()))));
+    el('mkt-shop-grid').innerHTML = listHtml(sortRows(state.shop.filter(
+      (r) => !state.keyword.trim() || r.name.includes(state.keyword.trim()))));
+
+    el('mkt-market-grid').classList.toggle('is-hidden', state.panel !== 'market');
+    el('mkt-shop-grid').classList.toggle('is-hidden', state.panel !== 'shop');
     el('mkt-tab-market').classList.toggle('is-on', state.panel === 'market');
     el('mkt-tab-shop').classList.toggle('is-on', state.panel === 'shop');
 
@@ -91,11 +107,6 @@
     el('mkt-filters').classList.toggle('is-hidden', !state.filtersOpen);
     el('mkt-keyword').value = state.keyword;
     tick();
-  }
-
-  function renderAll() {
-    el('mkt-market-grid').innerHTML = sortRows(state.market).map(entryHtml).join('');
-    el('mkt-shop-grid').innerHTML = sortRows(state.shop).map(entryHtml).join('');
   }
 
   // 单条复制
@@ -117,27 +128,35 @@
       + `${p(t.getHours())}:${p(t.getMinutes())}:00 前`;
   }
 
-  function openShare() {
-    const list = current().slice(0, 4);
-    el('mkt-modal-list').innerHTML = list.map(entryHtml).join('')
-      || '<div class="mkt-empty">没有可分享的作物</div>';
+  function ownHtml(r) {
+    const i = colorOf(r.name);
+    const ico = (r.name || '?').slice(0, 1);
+    return '<div class="mkt-entry mkt-own">'
+      + `<span class="mkt-ico" style="background:${PALETTE[i]};color:${TEXT[i]}">${ico}</span>`
+      + `<span class="mkt-info"><span class="mkt-name">${r.name}</span></span>`
+      + `<span class="mkt-price"><i class="mkt-coin"></i>${r.price}</span>`
+      + '</div>';
+  }
+
+  el('mkt-share').addEventListener('click', () => {
+    if (!state.uid) {
+      el('mkt-tip').textContent = '请先登录，登录后即可分享你今日菜市的作物与价格';
+      return;
+    }
+    el('mkt-modal-list').innerHTML = state.mine.map(ownHtml).join('')
+      || '<div class="mkt-empty">你今天还没有可分享的报价</div>';
     el('mkt-deadline').textContent = deadlineText();
     el('mkt-modal').classList.remove('is-hidden');
-  }
-
-  function closeShare() {
-    el('mkt-modal').classList.add('is-hidden');
-  }
-
-  el('mkt-share').addEventListener('click', openShare);
+  });
+  const closeShare = () => el('mkt-modal').classList.add('is-hidden');
   el('mkt-modal-x').addEventListener('click', closeShare);
   el('mkt-cancel').addEventListener('click', closeShare);
   el('mkt-modal').addEventListener('click', (e) => {
     if (e.target === el('mkt-modal')) closeShare();
   });
   el('mkt-publish').addEventListener('click', () => {
-    const list = current().slice(0, 4);
-    const text = [state.uid, ...list.map((r) => `${r.name} ${r.price}`)].join(' ');
+    const items = state.mine.map((r) => `${r.name} ${r.price}`).join('，');
+    const text = `UID: ${state.uid} 今日菜市：${items}`;
     navigator.clipboard?.writeText(text);
     closeShare();
     el('mkt-tip').textContent = '已复制分享内容：' + text;
@@ -163,7 +182,6 @@
     el('mkt-tip').textContent = '已复制星空码：' + state.starCode;
   });
 
-  // 筛选 / 排序 / 换一批 / 标签
   el('mkt-filter-btn').addEventListener('click', () => {
     state.filtersOpen = !state.filtersOpen;
     render();
@@ -172,22 +190,17 @@
     state.keyword = e.target.value;
     render();
   });
-  el('mkt-sort-high').addEventListener('click', () => {
-    state.order = 'high'; renderAll(); render();
-  });
-  el('mkt-sort-low').addEventListener('click', () => {
-    state.order = 'low'; renderAll(); render();
-  });
+  el('mkt-sort-high').addEventListener('click', () => { state.order = 'high'; render(); });
+  el('mkt-sort-low').addEventListener('click', () => { state.order = 'low'; render(); });
   el('mkt-refresh').addEventListener('click', () => {
     const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
     state.market = shuffle(state.market);
     state.shop = shuffle(state.shop);
-    renderAll();
     render();
     el('mkt-tip').textContent = '已换一批';
   });
-  el('mkt-tab-market').addEventListener('click', () => { state.panel = 'market'; renderAll(); render(); });
-  el('mkt-tab-shop').addEventListener('click', () => { state.panel = 'shop'; renderAll(); render(); });
+  el('mkt-tab-market').addEventListener('click', () => { state.panel = 'market'; render(); });
+  el('mkt-tab-shop').addEventListener('click', () => { state.panel = 'shop'; render(); });
 
   document.querySelectorAll('.mkt-help').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -195,10 +208,11 @@
     });
   });
   el('mkt-login').addEventListener('click', () => {
-    el('mkt-login-note').classList.toggle('is-hidden');
+    el('mkt-login-note').classList.remove('is-hidden');
+    const a = document.querySelector(".market-open a");
+    if (a && a.href) window.open(a.href, '_blank', 'noopener');
   });
 
-  // 数据加载
   function fallback() {
     state.market = [
       { uid: '100444898', name: '辣椒', price: 17, star: true },
@@ -218,14 +232,11 @@
       state.market = (d.market || []).map((x) => ({ ...x }));
       state.shop = (d.shop || []).map((x) => ({ ...x }));
       state.updated = d.updated || '';
-      if (state.updated) {
-        el('mkt-tip').textContent = '数据更新于 ' + state.updated;
-      }
+      if (state.updated) el('mkt-tip').textContent = '数据更新于 ' + state.updated;
     })
     .catch(fallback)
     .finally(() => {
       if (!state.market.length) fallback();
-      renderAll();
       render();
       setInterval(tick, 1000);
     });

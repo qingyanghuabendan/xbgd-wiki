@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796886410');
+  background-image:url('assets/bg.jpg?v=1796887016');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -765,58 +765,68 @@ main:not(.home-main){margin:16px auto 48px;}
 .island-chest img{max-width:220px;width:100%;border-radius:12px;
   box-shadow:0 6px 18px rgba(0,0,0,.18);}
 /* ===== 好星友市集：菜市/商店看板 ===== */
-.mkt-app{margin:18px 0;}
-.mkt-card{border-radius:16px;overflow:hidden;background:#f7f3e4;
-  box-shadow:0 6px 18px rgba(90,80,50,.12);margin-bottom:14px;}
-.mkt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:10px 16px;background:linear-gradient(180deg,#aec96f,#93b053);color:#3f4a20;}
-.mkt-bar-shop{background:linear-gradient(180deg,#9fb9d8,#7b9dc4);color:#22303f;}
-.mkt-title{font-weight:800;font-size:15px;letter-spacing:.5px;}
-.mkt-refresh{font-size:13px;opacity:.85;}
-.mkt-refresh b{font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.18);
+.mkt-app{margin:18px 0;max-width:880px;}
+.mkt-card{border-radius:18px;background:#f6f2e2;overflow:hidden;
+  box-shadow:0 8px 22px rgba(90,80,50,.14);}
+.mkt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;
+  background:linear-gradient(180deg,#b6cc79,#96b357);color:#3d481f;}
+.mkt-tabs-inline{display:inline-flex;gap:6px;}
+.mkt-tab-inline{border:0;border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;
+  font-weight:700;background:rgba(255,255,255,.55);color:#3d481f;cursor:pointer;}
+.mkt-tab-inline.is-on{background:#3d481f;color:#fff;}
+.mkt-refresh{font-size:12.5px;opacity:.9;}
+.mkt-refresh b{font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.22);
   padding:1px 8px;border-radius:8px;margin-left:4px;}
-.mkt-help{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);
-  background:transparent;color:inherit;font-size:12px;line-height:1;cursor:pointer;}
-.mkt-share{margin-left:auto;border:0;border-radius:999px;padding:6px 16px;font:inherit;
-  font-size:13px;font-weight:700;color:#fff;background:rgba(60,50,20,.55);cursor:pointer;}
-.mkt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 16px 18px;}
-.mkt-cell{display:flex;align-items:center;gap:10px;background:#fffdf6;border-radius:14px;
-  padding:10px 14px;box-shadow:0 2px 6px rgba(120,100,60,.10);}
-.mkt-ico{width:38px;height:38px;border-radius:50%;background:#f0e6c8;display:flex;
-  align-items:center;justify-content:center;font-size:20px;flex:none;}
-.mkt-crop{font-size:14px;color:#4a4438;flex:1;}
-.mkt-price{display:flex;align-items:center;gap:4px;font-weight:800;color:#8a6a1f;}
-.mkt-coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#d9a441);
-  display:inline-block;flex:none;box-shadow:inset 0 -1px 2px rgba(0,0,0,.2);}
-.mkt-empty{color:#9b9487;font-size:13.5px;padding:6px 2px;}
-.mkt-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;}
-.mkt-btn{border:0;border-radius:10px;padding:7px 15px;font:inherit;font-size:13.5px;
-  font-weight:700;color:#fff;background:linear-gradient(135deg,#c9a227,#8a5f2f);cursor:pointer;}
-.mkt-mini{border:1px solid #d8cdb6;background:#fff;border-radius:8px;padding:2px 9px;
-  font:inherit;font-size:12.5px;color:#5a5348;cursor:pointer;margin-left:6px;}
-.mkt-uidwrap{position:relative;display:inline-flex;align-items:center;font-size:13.5px;color:#4a4438;}
+.mkt-help{width:17px;height:17px;border-radius:50%;border:1px solid rgba(0,0,0,.28);
+  background:transparent;color:inherit;font-size:11px;line-height:1;cursor:pointer;}
+.mkt-bar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.mkt-pill{border:0;border-radius:999px;padding:5px 14px;font:inherit;font-size:12.5px;
+  font-weight:700;color:#3d481f;background:#f7faea;cursor:pointer;}
+.mkt-share{border:0;border-radius:999px;padding:5px 16px;font:inherit;font-size:12.5px;
+  font-weight:700;color:#fff;background:rgba(45,40,20,.62);cursor:pointer;}
+.mkt-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px 0;}
+.mkt-filters input{flex:1 1 180px;padding:7px 10px;border:1px solid #dfd6bd;border-radius:9px;
+  font:inherit;font-size:13px;background:#fffdf6;}
+.mkt-chip{border:1px solid #dfd6bd;background:#fffdf6;border-radius:999px;padding:5px 12px;
+  font:inherit;font-size:12px;color:#5a5348;cursor:pointer;}
+.mkt-chip.is-on{background:#96b357;border-color:#96b357;color:#fff;}
+.mkt-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 16px;}
+.mkt-list-modal{grid-template-columns:1fr 1fr;padding:10px 14px 14px;}
+.mkt-entry{display:flex;align-items:center;gap:10px;background:#fffdf6;border-radius:14px;
+  padding:9px 12px;box-shadow:0 2px 6px rgba(120,100,60,.10);}
+.mkt-ico{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;font-size:15px;font-weight:800;color:#5c6b28;background:#e8efcd;}
+.mkt-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.mkt-uid{font-size:10.5px;color:#a39a84;line-height:1.15;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;}
+.mkt-name{font-size:14.5px;font-weight:700;color:#3f3a30;line-height:1.25;}
+.mkt-price{display:flex;align-items:center;gap:4px;font-weight:800;color:#8a6a1f;font-size:14px;}
+.mkt-coin{width:15px;height:15px;border-radius:50%;display:inline-block;flex:none;
+  background:radial-gradient(circle at 35% 30%,#ffe08a,#d9a441);box-shadow:inset 0 -1px 2px rgba(0,0,0,.2);}
+.mkt-copybtn{border:0;border-radius:11px;padding:6px 10px;font:inherit;font-size:11.5px;
+  font-weight:700;color:#fff;background:#3b372d;cursor:pointer;flex:none;line-height:1.25;
+  text-align:center;min-width:52px;}
+.mkt-copybtn small{display:block;font-size:9px;font-weight:400;opacity:.8;}
+.mkt-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;}
+.mkt-uidwrap{position:relative;display:inline-flex;align-items:center;font-size:13px;color:#4a4438;}
 .mkt-uidwrap b{color:#a8763f;}
+.mkt-mini{border:1px solid #d8cdb6;background:#fff;border-radius:8px;padding:2px 9px;
+  font:inherit;font-size:12px;color:#5a5348;cursor:pointer;margin-left:6px;}
 .mkt-menu{position:absolute;top:26px;left:0;z-index:20;background:#fff;border:1px solid #e0d6c0;
   border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);padding:6px;display:flex;
   flex-direction:column;gap:4px;}
 .mkt-menu button{border:0;background:transparent;font:inherit;font-size:13px;padding:6px 12px;
   border-radius:6px;cursor:pointer;color:#4a4438;white-space:nowrap;}
 .mkt-menu button:hover{background:#f6efdf;}
-.mkt-tab{border:1px solid #d8cdb6;background:#fff;border-radius:999px;padding:6px 16px;
-  font:inherit;font-size:13px;color:#5a5348;cursor:pointer;}
-.mkt-tab.is-on{background:#2b2f36;border-color:#2b2f36;color:#fff;}
-.mkt-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;}
-.mkt-filters input{flex:1 1 200px;padding:8px 10px;border:1px solid #d8cdb6;border-radius:8px;
-  font:inherit;font-size:13.5px;background:#fff;}
-.mkt-chip{border:1px solid #d8cdb6;background:#fff;border-radius:999px;padding:5px 13px;
-  font:inherit;font-size:12.5px;color:#5a5348;cursor:pointer;}
-.mkt-chip.is-on{background:#c9a227;border-color:#c9a227;color:#fff;}
-.mkt-bottom{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;}
+.mkt-btn{border:0;border-radius:10px;padding:7px 18px;font:inherit;font-size:13.5px;
+  font-weight:700;color:#fff;background:linear-gradient(135deg,#c9a227,#8a5f2f);cursor:pointer;}
 .mkt-login{background:linear-gradient(135deg,#4a7fb5,#2f5f8a);}
-.mkt-note{font-size:13px;line-height:1.8;color:#7a7365;flex:1 1 260px;}
-.mkt-tip{margin-top:8px;font-size:13px;color:#8b8375;min-height:18px;}
+.mkt-note{font-size:12.5px;line-height:1.7;color:#7a7365;flex:1 1 240px;}
+.mkt-tip{margin-top:8px;font-size:12.5px;color:#8b8375;min-height:16px;}
 .mkt-app .is-hidden{display:none;}
-@media (max-width:720px){.mkt-row{grid-template-columns:1fr;}}
+.mkt-empty{color:#9b9487;font-size:13px;padding:6px 2px;grid-column:1/-1;}
+@media (max-width:640px){.mkt-list{grid-template-columns:1fr;}}
+
 /* 发布信息弹窗 */
 .mkt-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;
   justify-content:center;background:rgba(38,34,24,.45);padding:18px;}
@@ -829,31 +839,7 @@ main:not(.home-main){margin:16px auto 48px;}
   color:#4a551f;cursor:pointer;}
 .mkt-sheet-sub{padding:10px 16px 0;font-size:12.5px;color:#8b8375;}
 .mkt-sheet-sub b{color:#b5562f;}
-.mkt-row-modal{grid-template-columns:1fr 1fr;padding:12px 16px 16px;}
 .mkt-sheet-foot{display:flex;gap:10px;padding:12px 16px 16px;}
 .mkt-sheet-btn{flex:1;border:0;border-radius:999px;padding:10px 0;font:inherit;font-size:14px;
   font-weight:700;cursor:pointer;background:#cbd9a0;color:#3f4a20;}
 .mkt-publish{background:#2b2f36;color:#fff;}
-/* 菜市看板：双列报价卡 */
-.mkt-bar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
-.mkt-pill{border:0;border-radius:999px;padding:5px 14px;font:inherit;font-size:12.5px;
-  font-weight:700;color:#3f4a20;background:#f4f7e4;cursor:pointer;}
-.mkt-pill:hover{filter:brightness(1.04);}
-.mkt-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 18px;}
-.mkt-list-modal{grid-template-columns:1fr 1fr;padding:12px 16px 16px;}
-.mkt-entry{display:flex;align-items:center;gap:10px;background:#fffdf6;border-radius:14px;
-  padding:10px 12px;box-shadow:0 2px 6px rgba(120,100,60,.10);}
-.mkt-ico{width:40px;height:40px;border-radius:50%;background:#f0e6c8;display:flex;
-  align-items:center;justify-content:center;font-size:21px;flex:none;}
-.mkt-info{flex:1;min-width:0;}
-.mkt-uid{font-size:11.5px;color:#a09781;line-height:1.2;}
-.mkt-name{font-size:14px;color:#4a4438;font-weight:600;}
-.mkt-price{display:flex;align-items:center;gap:4px;font-weight:800;color:#8a6a1f;font-size:14px;}
-.mkt-coin{width:16px;height:16px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ffe08a,#d9a441);display:inline-block;flex:none;
-  box-shadow:inset 0 -1px 2px rgba(0,0,0,.2);}
-.mkt-copybtn{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:12px;
-  font-weight:700;color:#fff;background:#3b372d;cursor:pointer;flex:none;line-height:1.3;
-  text-align:center;}
-.mkt-copybtn small{display:block;font-size:9.5px;font-weight:400;opacity:.75;}
-@media (max-width:640px){.mkt-list{grid-template-columns:1fr;}}
