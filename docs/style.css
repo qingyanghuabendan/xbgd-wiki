@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796887016');
+  background-image:url('assets/bg.jpg?v=1796887089');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -843,3 +843,5 @@ main:not(.home-main){margin:16px auto 48px;}
 .mkt-sheet-btn{flex:1;border:0;border-radius:999px;padding:10px 0;font:inherit;font-size:14px;
   font-weight:700;cursor:pointer;background:#cbd9a0;color:#3f4a20;}
 .mkt-publish{background:#2b2f36;color:#fff;}
+
+.mkt-tab-inline:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(1);}

@@ -200,7 +200,9 @@
     el('mkt-tip').textContent = '已换一批';
   });
   el('mkt-tab-market').addEventListener('click', () => { state.panel = 'market'; render(); });
-  el('mkt-tab-shop').addEventListener('click', () => { state.panel = 'shop'; render(); });
+  el('mkt-tab-shop').addEventListener('click', () => {
+    el('mkt-tip').textContent = '今日商店看板还在整理中，先看菜市吧';
+  });
 
   document.querySelectorAll('.mkt-help').forEach((btn) => {
     btn.addEventListener('click', () => {
