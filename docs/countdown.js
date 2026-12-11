@@ -32,7 +32,9 @@
         el.textContent = '距离活动开启还有 ' + human(start - now);
         el.classList.add('cd-wait');
       } else if (now >= end) {
-        el.textContent = '卡池已结束';
+        var _k = el.getAttribute('data-kind') || 'banner';
+        el.textContent = _k === 'code' ? '兑换码已过期'
+          : (_k === 'event' ? '活动已结束' : '卡池已结束');
         el.classList.add('cd-over');
       } else {
         var kind = el.getAttribute('data-kind') || 'banner';
