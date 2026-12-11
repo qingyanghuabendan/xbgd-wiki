@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796980479');
+  background-image:url('assets/bg.jpg?v=1796980529');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -836,3 +836,21 @@ main:not(.home-main){margin:16px auto 48px;}
 .hcal-li-date{flex:none;color:#b5562f;font-weight:700;}
 .hcal-li-name{min-width:0;}
 .hcal-empty{font-size:11.5px;color:#9b9487;}
+
+/* 首页日历：即将开始 / 即将结束 */
+.hcal-cell.is-start{box-shadow:inset 0 0 0 1.5px #7fae4a;}
+.hcal-cell.is-end{box-shadow:inset 0 0 0 1.5px #d0553f;}
+.hcal-cell.is-start.is-end{box-shadow:inset 0 0 0 1.5px #c9a227;}
+.hcal-cell.is-today.is-start,.hcal-cell.is-today.is-end{box-shadow:inset 0 0 0 2px #c9a227;}
+.hcal-legend{display:flex;gap:12px;margin:6px 0 2px;font-size:11px;color:#8b8375;}
+.hcal-lg:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;
+  margin-right:4px;vertical-align:-1px;}
+.hcal-lg.start:before{box-shadow:inset 0 0 0 1.5px #7fae4a;}
+.hcal-lg.end:before{box-shadow:inset 0 0 0 1.5px #d0553f;}
+.hcal-badge{flex:none;margin-left:auto;font-size:10.5px;padding:1px 6px;border-radius:999px;
+  white-space:nowrap;}
+.hcal-badge.ing{color:#6b6459;background:#f1ece0;}
+.hcal-badge.soon{color:#8b8375;background:#f6f2e6;}
+.hcal-badge.over{color:#a09781;background:#f4f1e9;}
+.hcal-badge.start{color:#3f6d1f;background:#e7f2d9;}
+.hcal-badge.end{color:#a03a25;background:#fbe4df;}

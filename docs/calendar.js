@@ -1,4 +1,6 @@
-/* 首页活动日历：月历 + 点击日期看当天活动 */
+/* 首页活动日历：月历 + 点击日期看当天活动
+ * 标记：绿框=有活动即将开始，红框=有活动即将结束（7 天内）
+ */
 (function () {
   const box = document.getElementById('home-cal');
   if (!box) return;
@@ -8,10 +10,11 @@
     沐雪季重点内容: 'muxue', 春节重点活动: 'spring',
     节日活动: 'fest', 其他活动: 'other', 星海唤舟: 'sea',
   };
+  const SOON_DAYS = 7;          // 「即将」判定：7 天内
 
   let events = [];
-  let cur = new Date();                       // 当前显示月份
-  let selected = null;                        // 选中日期 yyyy-mm-dd
+  let cur = new Date();
+  let selected = null;          // 不默认选中任何日期
 
   const pad = (n) => String(n).padStart(2, '0');
   const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -24,10 +27,23 @@
     const f = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
     return a === b ? f(s) : `${f(s)} - ${f(e)}`;
   };
+  const dayDiff = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
 
   function eventsOn(d) {
     const k = key(d);
     return events.filter((e) => e.start <= k && k <= e.end);
+  }
+
+  function badgeOf(e, todayKey) {
+    if (e.start > todayKey) {
+      const n = dayDiff(todayKey, e.start);
+      if (n <= SOON_DAYS) return `<span class="hcal-badge start">${n === 0 ? '今天' : n + ' 天后开始'}</span>`;
+      return '<span class="hcal-badge soon">未开始</span>';
+    }
+    if (e.end < todayKey) return '<span class="hcal-badge over">已结束</span>';
+    const left = dayDiff(todayKey, e.end);
+    if (left <= SOON_DAYS) return `<span class="hcal-badge end">剩 ${left} 天</span>`;
+    return '<span class="hcal-badge ing">进行中</span>';
   }
 
   function render() {
@@ -35,34 +51,42 @@
     const first = new Date(y, m, 1);
     const offset = first.getDay();
     const days = new Date(y, m + 1, 0).getDate();
-    const today = new Date();
-    const todayKey = key(today);
+    const todayKey = key(new Date());
 
     let cells = '';
     for (let i = 0; i < offset; i++) cells += '<span class="hcal-cell is-out"></span>';
     for (let d = 1; d <= days; d++) {
       const date = new Date(y, m, d);
-      const evs = eventsOn(date);
       const k = key(date);
+      const evs = eventsOn(date);
       const cls = ['hcal-cell'];
       if (evs.length) cls.push('has-ev');
       if (k === todayKey) cls.push('is-today');
       if (k === selected) cls.push('is-sel');
+      // 即将开始 / 即将结束
+      const startsSoon = evs.some((e) => e.start === k && dayDiff(todayKey, k) >= 0
+        && dayDiff(todayKey, k) <= SOON_DAYS);
+      const endsSoon = evs.some((e) => e.end === k && dayDiff(k, todayKey) >= 0
+        && dayDiff(k, todayKey) <= SOON_DAYS);
+      if (startsSoon) cls.push('is-start');
+      if (endsSoon) cls.push('is-end');
       const dots = [...new Set(evs.map((e) => CLS[e.cat] || 'other'))]
         .map((c) => `<i class="hcal-dot hcal-${c}"></i>`).join('');
       cells += `<span class="${cls.join(' ')}" data-day="${k}">`
         + `<b>${d}</b><span class="hcal-dots">${dots}</span></span>`;
     }
-    const pad = (7 - ((offset + days) % 7)) % 7;
-    for (let i = 0; i < pad; i++) cells += '<span class="hcal-cell is-out"></span>';
+    const padN = (7 - ((offset + days) % 7)) % 7;
+    for (let i = 0; i < padN; i++) cells += '<span class="hcal-cell is-out"></span>';
 
     const sel = selected ? parse(selected) : null;
     const selEvents = sel ? eventsOn(sel) : [];
     const list = sel
       ? (selEvents.length
-        ? selEvents.map((e) => `<div class="hcal-li"><i class="hcal-dot hcal-${CLS[e.cat] || 'other'}"></i>`
+        ? selEvents.map((e) => `<div class="hcal-li">`
+          + `<i class="hcal-dot hcal-${CLS[e.cat] || 'other'}"></i>`
           + `<span class="hcal-li-date">${fmtRange(e.start, e.end)}</span>`
-          + `<span class="hcal-li-name">${e.name}</span></div>`).join('')
+          + `<span class="hcal-li-name">${e.name}</span>`
+          + `${badgeOf(e, todayKey)}</div>`).join('')
         : '<div class="hcal-empty">这天没有活动</div>')
       : '<div class="hcal-empty">点日期查看当天活动</div>';
 
@@ -75,7 +99,10 @@
       + `</div>`
       + `<div class="hcal-week">${WEEK.map((w) => `<span>${w}</span>`).join('')}</div>`
       + `<div class="hcal-grid">${cells}</div>`
-      + `<div class="hcal-sel">${sel ? sel.getMonth() + 1 + '月' + sel.getDate() + '日' : ''}</div>`
+      + `<div class="hcal-legend">`
+      + `<span class="hcal-lg start">即将开始</span>`
+      + `<span class="hcal-lg end">即将结束</span></div>`
+      + `<div class="hcal-sel">${sel ? sel.getMonth() + 1 + '月' + sel.getDate() + '日' : '选择日期'}</div>`
       + `<div class="hcal-list">${list}</div>`;
   }
 
@@ -88,7 +115,7 @@
     }
     if (e.target.closest('.hcal-today')) {
       cur = new Date();
-      selected = key(new Date());
+      selected = null;
       render();
       return;
     }
@@ -101,22 +128,7 @@
 
   fetch('assets/calendar.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('no data'))))
-    .then((d) => {
-      events = (d.events || []).slice();
-      const t = new Date();
-      const todayEvents = eventsOn(t);
-      // 今天有活动就默认选中今天，否则选本月第一个有活动的日子
-      if (todayEvents.length) {
-        selected = key(t);
-      } else {
-        const y = t.getFullYear(), m = t.getMonth();
-        const days = new Date(y, m + 1, 0).getDate();
-        for (let dd = 1; dd <= days; dd++) {
-          const dt = new Date(y, m, dd);
-          if (eventsOn(dt).length) { selected = key(dt); break; }
-        }
-      }
-    })
+    .then((d) => { events = (d.events || []).slice(); })
     .catch(() => { events = []; })
     .finally(render);
 })();
