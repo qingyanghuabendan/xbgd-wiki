@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 body{
   margin:0;
   background:var(--bg);
-  background-image:url('assets/bg.jpg?v=1796973822');
+  background-image:url('assets/bg.jpg?v=1796977013');
   background-size:cover;
   background-position:center top;
   background-attachment:fixed;
@@ -767,3 +767,9 @@ main:not(.home-main){margin:16px auto 48px;}
 
 
 .mkt-ico-img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+
+/* 活动日历面板 */
+.cal-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.cal-row{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.6;}
+.cal-date{flex:none;color:#b5562f;font-variant-numeric:tabular-nums;font-weight:700;}
+.cal-name{color:#4a4438;}
