@@ -131,5 +131,8 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('no data'))))
     .then((d) => { events = (d.events || []).slice(); })
     .catch(() => { events = []; })
-    .finally(render);
+    .finally(() => {
+      if (!selected) selected = key(new Date());   // 打开页面即选中今天
+      render();
+    });
 })();
