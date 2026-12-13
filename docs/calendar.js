@@ -114,8 +114,9 @@
       return;
     }
     if (e.target.closest('.hcal-today')) {
-      cur = new Date();
-      selected = null;
+      const now = new Date();
+      cur = new Date(now.getFullYear(), now.getMonth(), 1);
+      selected = key(now);        // 选中今天，直接展示当天活动
       render();
       return;
     }
